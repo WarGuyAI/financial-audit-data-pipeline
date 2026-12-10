@@ -18,7 +18,7 @@ from .spark_session import get_spark
 CSS = """
 :root{--bg:#f7f8fa;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#e3e7ee;--a:#2457c5;--b:#8aa4d6;--warn:#b4530a;--ok:#1d7a4a}
 @media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#171e28;--ink:#e6ebf2;--mut:#9aa6b6;--line:#263041;--a:#6d9bff;--b:#3f5f9c;--warn:#f0a35e;--ok:#5fcf97}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--a)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
 .sub{color:var(--mut);margin:0 0 20px}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -95,7 +95,7 @@ def build_html(lake: Lake) -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Financial Audit Pipeline Dashboard (synthetic data)</title><style>{CSS}</style></head><body><main>
 <h1>Financial Audit &amp; AI Data Pipeline: executive view</h1>
-<p class="sub">All data is synthetic and generated for this demonstration. Data as of {es["as_of"]}. Figures read from Delta gold tables.</p>
+<p class="sub">All data is synthetic and generated for this demonstration. Data as of {es["as_of"]}. Figures read from Delta gold tables. <a href="https://github.com/WarGuyAI/financial-audit-data-pipeline">Source code and tests</a>.</p>
 <div class="grid kpis">{cards}</div><br>
 <div class="grid two">
 <div class="card"><h2>Monthly invoiced vs paid (USD)</h2>{bars([r["m"] for r in trends], [[r["invoiced_total"] for r in trends], [r["paid_total"] for r in trends]], ["var(--a)", "var(--b)"])}
