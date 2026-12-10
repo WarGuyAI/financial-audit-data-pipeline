@@ -8,6 +8,8 @@ and publishes Spark SQL reporting tables and a dashboard. Everything is fictiona
 > not verified. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for exactly what is and is not demonstrated.
 > No compliance certification or accreditation of any kind is claimed.
 
+**Live dashboard (synthetic data):** https://warguyai.github.io/financial-audit-data-pipeline/
+
 ## What it demonstrates
 | Area | Where |
 |---|---|
