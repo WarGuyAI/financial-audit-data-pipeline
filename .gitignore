@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/lake/
+data/landing/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+*.key
+.databrickscfg

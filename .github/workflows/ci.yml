@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Secret scan (simple pattern check)
+        run: "! grep -rEn '(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|dapi[0-9a-f]{32}|password\\s*=\\s*\"[^\"]+\")' --include='*.py' --include='*.md' --include='*.yml' --exclude-dir=.venv ."
